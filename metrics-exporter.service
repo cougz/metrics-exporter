@@ -6,11 +6,11 @@ After=network.target
 Type=simple
 User=otelcol
 Group=otelcol
-WorkingDirectory=/opt/metrics-exporters
-ExecStart=/opt/metrics-exporters/venv/bin/python /opt/metrics-exporters/main.py
+WorkingDirectory=/opt/metrics-exporter
+ExecStart=/opt/metrics-exporter/venv/bin/python /opt/metrics-exporter/main.py
 Restart=on-failure
 RestartSec=5
-Environment=PYTHONPATH=/opt/metrics-exporters
+Environment=PYTHONPATH=/opt/metrics-exporter
 
 # OTLP Configuration (required)
 Environment=OTLP_ENDPOINT=infra-metrics1.home.seiffert.me:4317

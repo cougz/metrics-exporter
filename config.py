@@ -30,7 +30,7 @@ class Config(BaseSettings):
     
     # Logging
     log_level: str = Field(default="INFO", description="Log level")
-    log_file: Path = Field(default=Path("/opt/metrics-exporters/logs/app.log"), description="Log file")
+    log_file: Path = Field(default=Path("/opt/metrics-exporter/logs/app.log"), description="Log file")
     
     # Instance identification
     instance_id: str = Field(default="", description="Override instance ID")

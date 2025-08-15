@@ -77,8 +77,8 @@ All metrics include standard labels:
 
 ```bash
 # Clone the repository (if not already done)
-git clone https://github.com/cougz/metrics-exporters.git
-cd metrics-exporters
+git clone https://github.com/cougz/metrics-exporter.git
+cd metrics-exporter
 
 # Create virtual environment
 python3 -m venv venv
@@ -88,13 +88,13 @@ source venv/bin/activate
 pip install -r requirements.txt
 
 # Create directories
-sudo mkdir -p /opt/metrics-exporters/{data,logs}
+sudo mkdir -p /opt/metrics-exporter/{data,logs}
 
 # Create otelcol user
 sudo useradd -r -s /bin/false otelcol
 
 # Set permissions
-sudo chown -R otelcol:otelcol /opt/metrics-exporters
+sudo chown -R otelcol:otelcol /opt/metrics-exporter
 
 # Configure sudo for SMART collector (optional - only if using smart collector)
 echo 'otelcol ALL=(ALL) NOPASSWD: /usr/sbin/smartctl' | sudo tee /etc/sudoers.d/metrics-exporter
@@ -169,7 +169,7 @@ Writes metrics to a file that can be scraped by Prometheus:
 
 ```ini
 Environment=EXPORT_FORMAT=prometheus
-Environment=PROMETHEUS_FILE=/opt/metrics-exporters/data/metrics.prom
+Environment=PROMETHEUS_FILE=/opt/metrics-exporter/data/metrics.prom
 ```
 
 ### Other Configuration Options
@@ -293,7 +293,7 @@ Configuration
 
 ### Project Structure
 ```
-/opt/metrics-exporters/
+/opt/metrics-exporter/
 ├── app/
 │   ├── __init__.py
 │   └── server.py              # FastAPI application
@@ -393,8 +393,8 @@ curl http://localhost:9100/metrics
 
 2. **Permission denied errors**
    ```bash
-   sudo chown -R otelcol:otelcol /opt/metrics-exporters
-   sudo mkdir -p /opt/metrics-exporters/{data,logs}
+   sudo chown -R otelcol:otelcol /opt/metrics-exporter
+   sudo mkdir -p /opt/metrics-exporter/{data,logs}
    ```
 
 3. **Export format issues**
@@ -414,7 +414,7 @@ curl http://localhost:9100/metrics
 sudo journalctl -u metrics-exporter.service -f
 
 # Application logs (structured JSON)
-sudo -u otelcol tail -f /opt/metrics-exporters/logs/app.log
+sudo -u otelcol tail -f /opt/metrics-exporter/logs/app.log
 ```
 
 ### Health Monitoring

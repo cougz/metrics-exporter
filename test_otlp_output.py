@@ -6,7 +6,7 @@ import sys
 import os
 
 # Add project root to path
-sys.path.insert(0, '/opt/metrics-exporters')
+sys.path.insert(0, '/opt/metrics-exporter')
 
 from config import Config
 from metrics.registry_enhanced import EnvironmentAwareMetricsRegistry

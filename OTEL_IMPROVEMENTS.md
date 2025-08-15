@@ -186,7 +186,7 @@ Prometheus format exports remain unchanged for backwards compatibility.
 Run the comprehensive test suite:
 
 ```bash
-sudo /opt/metrics-exporters/venv/bin/python3 test_otel_conventions.py
+sudo /opt/metrics-exporter/venv/bin/python3 test_otel_conventions.py
 ```
 
 ## Migration Guide
